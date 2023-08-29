@@ -90,7 +90,7 @@ When it says that it has completed successfully, you can move over to the "Resou
 
 We have one small change we need to make to the Amazon Security Profile now that we have successfully created the Cognito User Pool. Go back to your Security Profile, click the "Web Settings" tab, and edit it. You will need to add a URL to "Allowed Return URLs". These are a list of URLs that Amazon is allowed to redirect users to after completing the OAuth flow. The URL you need to add is `https://REPLACE.auth.REGION.amazoncognito.com/oauth2/idpresponse` where "REPLACE" is the value you chose for `CognitoDomain` in your Cloud Formation template and "REGION" is the name of the region where you created your User Pool, such as "us-west-2".
 
-<img width="1141" alt="Adding a return URL to Security Profile" src="https://github.com/scionaltera/agonyforge/assets/1952888/3636a7aa-68be-4f62-a32e-99a1b3e3ed88">
+<img width="1141" alt="Adding a return URL to Security Profile" src="https://github.com/scionaltera/agonyforge/assets/1952888/c2a2f4de-e87c-4c43-a2f5-dd49be4b8f2b">
 
 ## Configuring Agony Forge
 
