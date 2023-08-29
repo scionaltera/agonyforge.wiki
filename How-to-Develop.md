@@ -14,14 +14,14 @@ Here is what we're going to set up:
 1. The configuration for Agony Forge demo MUD itself.
 
 Here is what you'll need to have **before** we get started:
-1. An AWS account, and some basic familiarity with Cloud Formation.
+1. An AWS account, and some familiarity with Cloud Formation.
 1. Git, and some familiarity with how to clone a project from GitHub.
-1. Docker, and some basic familiarity with how to use docker-compose.
+1. Docker, and some familiarity with how to use docker-compose.
 1. JDK 17 or better (I use Corretto, but other JVMs should work too).
 
 # Let's Go!
 ## Creating the Amazon Security Profile
-Your security profile is how you tell Amazon about your application that you want Amazon accounts to be able to log into. Once you have it set up they will give you a *client ID* and a *client secret* which are basically a username and password for your application. They are what we will use to link AWS to Amazon so Amazon customers can log into your MUD.
+Your security profile is how you tell Amazon about your application that you want Amazon accounts to be able to log into. Once you have it set up they will give you a *client ID* and a *client secret* which are a randomly generated username and password for your application. They are what we will use to link AWS to Amazon so Amazon customers can log into your MUD.
 
 Head over to the [developer website](https://developer.amazon.com) and log in with your Amazon username and password. It's the one you use to shop on Amazon, **not the one you use for AWS**. Once you have signed in, look for "Login with Amazon". It should look something like this:  
 
@@ -31,7 +31,7 @@ Click the "Create a new Security Profile" button! On the next page you'll need t
 
 <img width="1159" alt="Selecting a name and description for the Security Profile" src="https://github.com/scionaltera/agonyforge/assets/1952888/f18d34c5-6071-4f6d-9729-71df6a6a8116">  
 
-After filling out the form it should take you back to the list of Security Profiles, and you should see the one you just created on the list. There will be a gear icon on the right side to configure it. For now just look at the "Web Settings" tab and find the Client ID and Client Secret. We'll need those for setting up Cognito, and after Cognito is set up we'll need to come back here and add a few more settings.  
+After filling out the form it should take you back to the list of Security Profiles, and you should see the one you just created on the list. For now go into it and look at the "Web Settings" tab to find the Client ID and Client Secret. We'll need those for setting up Cognito, and after Cognito is set up we'll need to come back here and add one more setting.  
 
 <img width="1140" alt="Viewing the Client ID and Secret" src="https://github.com/scionaltera/agonyforge/assets/1952888/35fa957f-7042-4458-ab4c-da73b3d4bbe6">
 
@@ -45,7 +45,7 @@ We're going to select "Other Type of Secret" so we can store both the Client ID 
 
 <img width="831" alt="Where to put your secrets in the UI" src="https://github.com/scionaltera/agonyforge/assets/1952888/ad949e07-814b-4868-a33c-bb4086f8923d">
 
-Now that you've set the *contents* of your secret, you need to give it a name and a description. I'd suggest something descriptive and accurate such as "Amazon Client Credentials" and a description to remind you that it's the Amazon client credentials for your MUD. When you've got it filled out, click "Next" at the bottom.  
+Now that you've set the *contents* of your secret, you need to give it a name and a description. Try to choose something descriptive and accurate such as "Amazon Client Credentials" and a description to remind you that it's the Amazon client credentials for your MUD. When you've got it filled out, click "Next" at the bottom.  
 
 <img width="833" alt="Naming the new secret" src="https://github.com/scionaltera/agonyforge/assets/1952888/6bfbfcd9-5b8a-40df-b06b-0eb1f27f0fe9">
 
@@ -66,7 +66,7 @@ The next page will ask for a name for the stack, and list all the template's par
 * Cloud Formation Stack Name - Just choose something descriptive that you'll understand later, like `agony-forge-cognito`.
 * AwsClientId - In Secrets Manager you created two Key/Value Pairs. This is the *key* for the Client ID. In the screen shot I just called it `clientId`.
 * AwsClientSecret - In Secrets Manager this is the *key* for Client Secret. In the screen shot I called it `clientSecret`.
-* CognitoDomain - This is a *prefix* for a domain name that will be created by AWS. You need to choose something unique, like the name of your MUD, your name, or even some random letters.
+* CognitoDomain - This is a *prefix* for a domain name that will be created by AWS. You need to choose something unique, like the name of your MUD, your name, or even some random letters. It just can't be the same as one somebody else is already using.
 * DefaultRedirectURI - **The default here is fine.** This is where users get redirected to after successfully logging in.
 * LogoutURLs - **The default here is fine.** This is where users get redirected to after logging out.
 * OAuthCallbackURLs - **The default here is fine.** This is a list of URLs that are allowed for Cognito to redirect users to as part of the OAuth2 flow.
@@ -80,7 +80,7 @@ Once the parameters are all filled out, click "Next"! You shouldn't need to chan
 
 In the "Events" tab of your Cloud Formation stack you can watch the progress as everything gets created. This stack shouldn't take very long to complete.
 
-One common error at this point could be that you chose a `UserPoolName` that is already in use. If you get an error message indicating that, or if there is some other error, you will need to delete the stack and re-create it. If you get stuck at this point, please feel free to ask for help by opening an issue or a discussion.
+One common error at this point could be that you chose a `CognitoDomain` that is already in use. If you get an error message indicating that, or if there is some other error, you will need to delete the stack and re-create it. If you get stuck at this point, please feel free to ask for help by opening an issue or a discussion here on GitHub.
 
 When it says that it has completed successfully, you can move over to the "Resources" tab and go visit your new User Pool by clicking the link to it.  
 
@@ -100,7 +100,7 @@ First, make a copy of `mud.EXAMPLE.env` in the root directory of the project, an
 
 The only section we need to worry about in `mud.env` is the bottom section. Everything else is all ready to go for local development. There are two sets of variables in the bottom section.
 
-Variables beginning with `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_COGNITO...`:
+Variables beginning with `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_COGNITO_...`:
 
 * CLIENTID - This is the client ID from your Amazon Security Profile.
 * CLIENTSECRET - This is the client secret from your Amazon Security Profile.
@@ -109,14 +109,14 @@ Variables beginning with `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_COGNITO...`
 * CLIENTNAME - The name of your Cognito User Pool with "-client" added to the end.
 * LOGOUTURL - Replace "agonyforge" in this URL with the domain name prefix you chose for the `CognitoDomain` parameter of the Cloud Formation template. Also, replace the `us-west-2` region with the AWS region you created your User Pool in, if it is different.
 
-Variables beginning with `SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_COGNITO...`:
+Variables beginning with `SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_COGNITO_...`:
 
-* ISSUERURI - The URI to your User Pool. It's going to be `https://cognito-idp.us-west-2.amazonaws.com/` (replace the region with your region) plus the "user pool ID" from AWS. You can find this ID by going to Cognito, clicking into your User Pool and looking in the top section named "User pool overview".
+* ISSUERURI - The URI to your User Pool. It's going to be `https://cognito-idp.REGION.amazonaws.com/` (replace REGION with your region) plus the "user pool ID" from AWS on the end. You can find this ID by going to Cognito, clicking into your User Pool and looking in the top section named "User pool overview". The "user pool ID" is clickable to copy the value into your clipboard.
 * USERNAMEATTRIBUTE - Always equal to "username". This is the unique attribute Cognito uses to distinguish one user from another. Amazon assigns unique usernames for everyone, and this is how we know to use that instead of an email address or some other attribute.
 
 ## Compile and Run!
 
-Time to see if everything worked!
+Time to see if everything worked! Build and run everything with:
 
 ```
 $ ./gradlew clean build
@@ -124,7 +124,7 @@ $ docker-compose up
 ```
 
 Pitest takes a long time to run, and you can skip it with `./gradlew clean build -x pitest`.
-If you don't want any tests, try `./gradlew clean build -x test -x pitest`.
+If you don't want any tests at all, try `./gradlew clean build -x test -x pitest`.
 
 Once the logs stop scrolling, one of the last log messages should say something about a `BrokerAvailabilityEvent`. That *probably* means everything is up and running! Try visiting http://localhost:8080 in your browser. If everything is working, you should see a screen with a Login button.
 
@@ -133,4 +133,6 @@ Once the logs stop scrolling, one of the last log messages should say something 
 When you click the button for the first time, you'll get redirected to Amazon where it will ask you to log in. Then it will ask you to authorize connecting your application to your account. Finally, it will redirect you back to the MUD where you should now see the main menu.
 
 <img width="708" alt="Agony Forge demo MUD main menu" src="https://github.com/scionaltera/agonyforge/assets/1952888/0ea7d1fd-bd07-42b5-8973-5a911bc2b616">
+
+Finally, if you run into any unexpected errors or other problems please feel free to open an issue or a discussion on GitHub. Try not to show any secrets in your post or if you take screenshots, and otherwise be as descriptive as you can.
 
