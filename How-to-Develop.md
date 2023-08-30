@@ -88,6 +88,13 @@ When it says that it has completed successfully, you can move over to the "Resou
 
 <img width="793" alt="Cloud Formation Resources tab with link" src="https://github.com/scionaltera/agonyforge/assets/1952888/87a630b6-b795-45e2-9066-149bc69fbf28">
 
+We will need to grab the Client ID and Client Secret from our new User Pool. Here is where to find them:
+
+1. In your User Pool in Cognito in the AWS console, find the "App integration" tab and click it.
+1. At the very bottom of the page under "App client name" click into your User Pool's client. This holds the configuration for how Cognito talks to Amazon.
+1. There should be a button in there that says "Show client secret". Click that to reveal the secret.
+1. Make a note of both the Client ID and Client Secret from here. We'll need them later when we configure `mud.env`.
+
 ## Revisiting the Security Profile
 
 We have one small change we need to make to the Amazon Security Profile now that we have successfully created the Cognito User Pool. Go back to your Security Profile, click the "Web Settings" tab, and edit it. You will need to add a URL to "Allowed Return URLs". These are a list of URLs that Amazon is allowed to redirect users to after completing the OAuth flow. The URL you need to add is `https://REPLACE.auth.REGION.amazoncognito.com/oauth2/idpresponse` where "REPLACE" is the value you chose for `CognitoDomain` in your Cloud Formation template and "REGION" is the name of the region where you created your User Pool, such as "us-west-2".
@@ -106,8 +113,8 @@ Variables beginning with `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_COGNITO_...
 
 | Variable Name | Description |
 |---------------|-------------|
-| CLIENTID | This is the client ID from your Amazon Security Profile. |
-| CLIENTSECRET | This is the client secret from your Amazon Security Profile. |
+| CLIENTID | This is the client ID from your Cognito User Pool's client. |
+| CLIENTSECRET | This is the client secret from your Cognito User Pool's client. |
 | SCOPE | Always equal to "openid". |
 | REDIRECTURI | The default value is fine here. This is where the OAuth flow will redirect users to when they begin the login process. |
 | CLIENTNAME | The name of your Cognito User Pool with "-client" added to the end. |
