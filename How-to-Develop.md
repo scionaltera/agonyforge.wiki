@@ -63,18 +63,20 @@ Find `/cloudformation/cognito.yaml` in the Agony Forge project and head over to 
 
 The next page will ask for a name for the stack, and list all the template's parameters. There are default values but we are going to have to change some of them. Let's go through them one at a time.
 
-* Cloud Formation Stack Name - Just choose something descriptive that you'll understand later, like `agony-forge-cognito`.
-* AwsClientId - In Secrets Manager you created two Key/Value Pairs. This is the *key* for the Client ID. In the screen shot I just called it `clientId`.
-* AwsClientSecret - In Secrets Manager this is the *key* for Client Secret. In the screen shot I called it `clientSecret`.
-* CognitoDomain - This is a *prefix* for a domain name that will be created by AWS. You need to choose something unique, like the name of your MUD, your name, or even some random letters. It just can't be the same as one somebody else is already using.
-* DefaultRedirectURI - **The default here is fine.** This is where users get redirected to after successfully logging in.
-* LogoutURLs - **The default here is fine.** This is where users get redirected to after logging out.
-* OAuthCallbackURLs - **The default here is fine.** This is a list of URLs that are allowed for Cognito to redirect users to as part of the OAuth2 flow.
-* SecretName - In Secrets Manager you gave your secret a name on the second page. Put that name here so Cloud Formation can find the secret.
-* UserPoolName - **The default here is fine.** The name of the Cognito User Pool to create.  
-
 <img width="1072" alt="Top half of CF parameters" src="https://github.com/scionaltera/agonyforge/assets/1952888/a5b2f28c-4b03-46c0-a705-0d93717b097f">
 <img width="1062" alt="Bottom half of CF parameters" src="https://github.com/scionaltera/agonyforge/assets/1952888/a49e265e-d956-49d0-9e6b-973d51e23f92">
+
+| Variable Name | Description |
+|---------------|-------------|
+| Cloud Formation Stack Name | Just choose something descriptive that you'll understand later, like `agony-forge-cognito`. |
+| AwsClientId | In Secrets Manager you created two Key/Value Pairs. This is the *key* for the Client ID. In the screen shot I just called it `clientId`. |
+| AwsClientSecret | In Secrets Manager this is the *key* for Client Secret. In the screen shot I called it `clientSecret`. |
+| CognitoDomain | This is a *prefix* for a domain name that will be created by AWS. You need to choose something unique, like the name of your MUD, your name, or even some random letters. It just can't be the same as one somebody else is already using. |
+| DefaultRedirectURI | **The default here is fine.** This is where users get redirected to after successfully logging in. |
+| LogoutURLs | **The default here is fine.** This is where users get redirected to after logging out. |
+| OAuthCallbackURLs | **The default here is fine.** This is a list of URLs that are allowed for Cognito to redirect users to as part of the OAuth2 flow. |
+| SecretName | In Secrets Manager you gave your secret a name on the second page. Put that name here so Cloud Formation can find the secret. |
+| UserPoolName | **The default here is fine.** The name of the Cognito User Pool to create. |
 
 Once the parameters are all filled out, click "Next"! You shouldn't need to change anything on the next two pages, so click "Next" on both of them. On the final page the button is "Submit" instead. If you're ready to run the template, click the button!
 
@@ -102,17 +104,21 @@ The only section we need to worry about in `mud.env` is the bottom section. Ever
 
 Variables beginning with `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_COGNITO_...`:
 
-* CLIENTID - This is the client ID from your Amazon Security Profile.
-* CLIENTSECRET - This is the client secret from your Amazon Security Profile.
-* SCOPE - Always equal to "openid".
-* REDIRECTURI - The default value is fine here. This is where the OAuth flow will redirect users to when they begin the login process.
-* CLIENTNAME - The name of your Cognito User Pool with "-client" added to the end.
-* LOGOUTURL - Replace "agonyforge" in this URL with the domain name prefix you chose for the `CognitoDomain` parameter of the Cloud Formation template. Also, replace the `us-west-2` region with the AWS region you created your User Pool in, if it is different.
+| Variable Name | Description |
+|---------------|-------------|
+| CLIENTID | This is the client ID from your Amazon Security Profile. |
+| CLIENTSECRET | This is the client secret from your Amazon Security Profile. |
+| SCOPE | Always equal to "openid". |
+| REDIRECTURI | The default value is fine here. This is where the OAuth flow will redirect users to when they begin the login process. |
+| CLIENTNAME | The name of your Cognito User Pool with "-client" added to the end. |
+| LOGOUTURL | Replace "agonyforge" in this URL with the domain name prefix you chose for the `CognitoDomain` parameter of the Cloud Formation template. Also, replace the `us-west-2` region with the AWS region you created your User Pool in, if it is different. |
 
 Variables beginning with `SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_COGNITO_...`:
 
-* ISSUERURI - The URI to your User Pool. It's going to be `https://cognito-idp.REGION.amazonaws.com/` (replace REGION with your region) plus the "user pool ID" from AWS on the end. You can find this ID by going to Cognito, clicking into your User Pool and looking in the top section named "User pool overview". The "user pool ID" is clickable to copy the value into your clipboard.
-* USERNAMEATTRIBUTE - Always equal to "username". This is the unique attribute Cognito uses to distinguish one user from another. Amazon assigns unique usernames for everyone, and this is how we know to use that instead of an email address or some other attribute.
+| Variable Name | Description |
+|---------------|-------------|
+| ISSUERURI | The URI to your User Pool. It's going to be `https://cognito-idp.REGION.amazonaws.com/` (replace REGION with your region) plus the "user pool ID" from AWS on the end. You can find this ID by going to Cognito, clicking into your User Pool and looking in the top section named "User pool overview". The "user pool ID" is clickable to copy the value into your clipboard. |
+| USERNAMEATTRIBUTE | Always equal to "username". This is the unique attribute Cognito uses to distinguish one user from another. Amazon assigns unique usernames for everyone, and this is how we know to use that instead of an email address or some other attribute. |
 
 ## Compile and Run!
 
