@@ -113,18 +113,18 @@ Variables beginning with `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_COGNITO_...
 
 | Variable Name | Description |
 |---------------|-------------|
-| CLIENTID | This is the client ID from your Cognito User Pool's client. |
-| CLIENTSECRET | This is the client secret from your Cognito User Pool's client. |
+| CLIENTID | This is the client ID from your Cognito User Pool's client. NOT the Amazon Security Profile. |
+| CLIENTSECRET | This is the client secret from your Cognito User Pool's client. NOT the Amazon Security Profile. |
 | SCOPE | Always equal to "openid". |
 | REDIRECTURI | The default value is fine here. This is where the OAuth flow will redirect users to when they begin the login process. |
-| CLIENTNAME | The name of your Cognito User Pool with "-client" added to the end. |
-| LOGOUTURL | Replace "agonyforge" in this URL with the domain name prefix you chose for the `CognitoDomain` parameter of the Cloud Formation template. Also, replace the `us-west-2` region with the AWS region you created your User Pool in, if it is different. |
+| CLIENTNAME | The name of your Cognito User Pool with "-client" added to the end, if you used the Cloud Formation template to create it. |
+| LOGOUTURL | Replace COGNITO_DOMAIN with the value you chose for the CognitoDomain parameter in the Cloud Formation template, and REGION with the AWS region you're using. `https://COGNITO_DOMAIN.auth.REGION.amazoncognito.com/logout` |
 
 Variables beginning with `SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_COGNITO_...`:
 
 | Variable Name | Description |
 |---------------|-------------|
-| ISSUERURI | The URI to your User Pool. It's going to be `https://cognito-idp.REGION.amazonaws.com/` (replace REGION with your region) plus the "user pool ID" from AWS on the end. You can find this ID by going to Cognito, clicking into your User Pool and looking in the top section named "User pool overview". The "user pool ID" is clickable to copy the value into your clipboard. |
+| ISSUERURI | The URI to your User Pool. It's going to be `https://cognito-idp.REGION.amazonaws.com/USER_POOL_ID` (replace REGION with your region) plus the "user pool ID" from AWS on the end. You can find this ID by going to Cognito, clicking into your User Pool and looking in the top section named "User pool overview". The "user pool ID" is clickable to copy the value into your clipboard. |
 | USERNAMEATTRIBUTE | Always equal to "username". This is the unique attribute Cognito uses to distinguish one user from another. Amazon assigns unique usernames for everyone, and this is how we know to use that instead of an email address or some other attribute. |
 
 ## Compile and Run!
