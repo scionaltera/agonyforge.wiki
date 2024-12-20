@@ -1,9 +1,9 @@
 # Introduction
 This document will walk you through how to set up a **local development environment** for Agony Forge. By following this guide you'll be able to log into the demo MUD on your local machine and see how it works. You will also be able to make changes to the code and test them.
 
-These instructions will **not** be sufficient by themselves to get a game on the internet for others to play. There are some additional steps to get there, such as creating an AWS hosted message queue, an AWS hosted DynamoDB, enabling HTTPS for a secure connection, and how to run the server on an actual server instead of your own computer. We'll tackle those things in different articles later on.
+These instructions will **not** be sufficient by themselves to get a game on the internet for others to play. There are some additional steps to get there, such as enabling HTTPS for a secure connection, where to host PostgreSQL and RabbitMQ, and how to run the game on an actual server instead of your own computer. We'll tackle those things in different articles later on.
 
-Our goal for this walkthrough is simple. We're going to set up the bare minimum resources required in AWS while keeping costs to an absolute minimum. At the end you will be able to log into your MUD that is running on your own computer using your Amazon account. Please be sure to check AWS pricing whenever you set up anything new, to avoid surprises. At the time of writing this, the costs for everything we'll need would be under a dollar a month in most regions.
+Our goal for this walkthrough is simple. We're going to set up the bare minimum resources required. At the end you will be able to log into your MUD that is running on your own computer using your GitHub account.
 
 ## Before You Get Started
 
@@ -12,10 +12,9 @@ Here is what we're going to set up:
 1. The configuration for Agony Forge demo MUD itself.
 
 Here is what you'll need to have **before** we get started:
-1. An AWS account, and some familiarity with Cloud Formation.
 1. Git, and some familiarity with how to clone a project from GitHub.
 1. Docker, and some familiarity with how to use docker-compose.
-1. JDK 17 or better (I use Corretto, but other JVMs should work too).
+1. JDK 17 (I use Corretto, but other JVMs should work too).
 
 # Let's Go!
 ## Creating a GitHub OAuth Application
@@ -67,7 +66,7 @@ Once the logs stop scrolling, one of the last log messages should say something 
 
 <img width="257" alt="The Login button!" src="https://github.com/scionaltera/agonyforge/assets/1952888/d9a995d3-62cc-4aef-9fe9-083ee9a15b1b">
 
-When you click the button for the first time, you'll get redirected to Amazon where it will ask you to log in. Then it will ask you to authorize connecting your application to your account. Finally, it will redirect you back to the MUD where you should now see the main menu.
+When you click the button for the first time, you'll get redirected to GitHub where it will ask you to log in. Then it will ask you to authorize connecting your application to your account. Finally, it will redirect you back to the MUD where you should now see the main menu.
 
 <img width="708" alt="Agony Forge demo MUD main menu" src="https://github.com/scionaltera/agonyforge/assets/1952888/0ea7d1fd-bd07-42b5-8973-5a911bc2b616">
 
