@@ -40,7 +40,7 @@ Finally! We just have a little configuration left to do locally before we can ru
 
 First, make a copy of `mud.EXAMPLE.env` in the root directory of the project, and name the copy `mud.env`. This file sets environment variables that will be available to Spring inside its Docker container. `mud.env` is included in `.gitignore` to protect it from being pushed to GitHub but please be cautious because it will contain secrets that should never be included in version control.
 
-The only section we need to worry about in `mud.env` is the bottom section. Everything else is all ready to go for local development. There are two sets of variables in the bottom section.
+The only section we need to worry about in `mud.env` is the bottom section. Everything else should be all ready to go for local development. There are two sets of variables in the bottom section.
 
 Variables beginning with `SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GITHUB_...`:
 
@@ -72,7 +72,7 @@ When you click the button for the first time, you'll get redirected to GitHub wh
 
 ## Developer Lifecycle
 
-If you're making code changes and have to restart the MUD a lot, it is nice to not have to re-create your character every single time you log back in. You can keep the DynamoDB and RabbitMQ containers running and restart _only_ the MUD by running this in a different terminal from where docker-compose is already running:
+If you're making code changes and have to restart the MUD a lot, it is nice to not have to re-create your character every single time you log back in. You can keep the PostgreSQL and RabbitMQ containers running and restart _only_ the MUD by running this in a different terminal from where docker-compose is already running:
 
 ```
 $ docker-compose up -d mud
