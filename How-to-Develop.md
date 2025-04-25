@@ -70,6 +70,10 @@ When you click the button for the first time, you'll get redirected to GitHub wh
 
 <img width="708" alt="Agony Forge demo MUD main menu" src="https://github.com/scionaltera/agonyforge/assets/1952888/0ea7d1fd-bd07-42b5-8973-5a911bc2b616">
 
+## Common Build Issues
+
+If you're seeing the `docker` command fail in your build, you could have a stale gradle worker. Just run `./gradlew -stop` to stop all the existing workers. The next time it will create a new one and it should work.
+
 ## Developer Lifecycle
 
 If you're making code changes and have to restart the MUD a lot, it is nice to not have to re-create your character every single time you log back in. You can keep the PostgreSQL and RabbitMQ containers running and restart _only_ the MUD by running this in a different terminal from where docker-compose is already running:
