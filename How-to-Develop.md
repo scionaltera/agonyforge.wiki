@@ -86,5 +86,5 @@ $ docker-compose up -d mud
 
 You should be all set to make changes to the code at this point. Running the MUD in a production environment with other people is a longer topic but the overall idea remains the same. You need a database, a message queue, and the MUD running somewhere where they can run undisturbed for a long time and can be accessed from the public internet. AWS could work, or your own server. The details of how to do it are too long a topic for this article, but feel free to discuss it with us here in the GitHub discussions or on Discord.
 
-Finally, if you run into any unexpected errors or other problems please feel free to open an issue or a discussion on GitHub. Try not to show any secrets in your post or if you take screenshots, and otherwise be as descriptive as you can. You are also welcome to join our Discord by clicking the badge at the top of the README.
+Finally, if you run into any unexpected errors or other problems please feel free to open an issue or a discussion on GitHub. Try not to show any secrets in your post or if you take screenshots, and otherwise be as descriptive as you can. You are also welcome to join our Matrix and Discord chats by clicking the badges at the top of the README.
 
